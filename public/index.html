@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SRM BFHL</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #0f0f13;
+        color: #e2e8f0;
+        min-height: 100vh;
+        padding: 40px 20px;
+      }
+
+      h1 {
+        text-align: center;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #a78bfa;
+        margin-bottom: 8px;
+        letter-spacing: -0.5px;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #64748b;
+        font-size: 0.9rem;
+        margin-bottom: 36px;
+      }
+
+      .card {
+        background: #16161d;
+        border: 1px solid #1e1e2e;
+        border-radius: 14px;
+        padding: 28px;
+        max-width: 860px;
+        margin: 0 auto 28px;
+      }
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #64748b;
+        margin-bottom: 10px;
+      }
+
+      textarea {
+        width: 100%;
+        background: #0f0f13;
+        border: 1px solid #2d2d3d;
+        border-radius: 10px;
+        color: #e2e8f0;
+        font-size: 0.95rem;
+        font-family: "Segoe UI", sans-serif;
+        padding: 14px 16px;
+        resize: vertical;
+        min-height: 120px;
+        transition: border-color 0.2s;
+        outline: none;
+      }
+
+      textarea:focus {
+        border-color: #7c3aed;
+      }
+
+      .hint {
+        color: #475569;
+        font-size: 0.78rem;
+        margin-top: 8px;
+      }
+
+      button {
+        display: block;
+        margin: 20px auto 0;
+        background: #7c3aed;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 13px 40px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s, transform 0.1s;
+      }
+
+      button:hover {
+        background: #6d28d9;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      button:disabled {
+        background: #3b1f6e;
+        cursor: not-allowed;
+      }
+
+      .error-box {
+        background: #1f0f0f;
+        border: 1px solid #7f1d1d;
+        border-radius: 10px;
+        color: #fca5a5;
+        padding: 14px 18px;
+        font-size: 0.9rem;
+        max-width: 860px;
+        margin: 0 auto 28px;
+      }
+
+      .section-title {
+        font-size: 0.75rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #64748b;
+        margin-bottom: 14px;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+
+      .meta-item {
+        background: #0f0f13;
+        border: 1px solid #1e1e2e;
+        border-radius: 10px;
+        padding: 14px 16px;
+      }
+
+      .meta-item .key {
+        font-size: 0.72rem;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 4px;
+      }
+
+      .meta-item .val {
+        font-size: 0.95rem;
+        color: #c4b5fd;
+        font-weight: 600;
+      }
+
+      .summary-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+
+      .summary-stat {
+        background: #0f0f13;
+        border: 1px solid #1e1e2e;
+        border-radius: 10px;
+        padding: 18px;
+        text-align: center;
+      }
+
+      .summary-stat .num {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #a78bfa;
+      }
+
+      .summary-stat .label {
+        font-size: 0.72rem;
+        color: #64748b;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-top: 4px;
+      }
+
+      .hierarchy-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .hierarchy-card {
+        background: #0f0f13;
+        border: 1px solid #1e1e2e;
+        border-radius: 12px;
+        padding: 18px 20px;
+      }
+
+      .hierarchy-card.cyclic {
+        border-color: #7f1d1d;
+      }
+
+      .hc-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 12px;
+      }
+
+      .hc-root {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #c4b5fd;
+      }
+
+      .badge {
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 3px 9px;
+        border-radius: 20px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .badge-cycle {
+        background: #7f1d1d;
+        color: #fca5a5;
+      }
+
+      .badge-tree {
+        background: #14532d;
+        color: #86efac;
+      }
+
+      .badge-depth {
+        background: #1e1b4b;
+        color: #a5b4fc;
+      }
+
+      .tree-view {
+        font-family: "Courier New", monospace;
+        font-size: 0.85rem;
+        color: #94a3b8;
+        white-space: pre;
+        line-height: 1.7;
+      }
+
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .tag {
+        background: #1e1e2e;
+        border: 1px solid #2d2d3d;
+        border-radius: 6px;
+        padding: 4px 10px;
+        font-size: 0.82rem;
+        color: #94a3b8;
+        font-family: monospace;
+      }
+
+      .tag.invalid {
+        border-color: #7f1d1d;
+        color: #fca5a5;
+      }
+
+      .tag.duplicate {
+        border-color: #78350f;
+        color: #fde68a;
+      }
+
+      .empty-tag {
+        color: #475569;
+        font-size: 0.85rem;
+        font-style: italic;
+      }
+
+      .divider {
+        height: 1px;
+        background: #1e1e2e;
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>BFHL Tree Explorer</h1>
+    <p class="subtitle">SRM Full Stack Engineering Challenge — Round 1</p>
+
+    <div class="card">
+      <label>Node Entries</label>
+      <textarea
+        id="input"
+        placeholder='Enter edges separated by commas or newlines&#10;e.g. A->B, A->C, B->D, X->Y, Y->Z, Z->X'
+      ></textarea>
+      <p class="hint">
+        Each entry should follow the format X->Y (single uppercase letters
+        only).
+      </p>
+      <button id="submitBtn" onclick="submit()">Analyse</button>
+    </div>
+
+    <div id="error" class="error-box" style="display: none"></div>
+    <div id="output"></div>
+
+    <script>
+      function renderTree(obj, prefix, isLast) {
+        let result = "";
+        const keys = Object.keys(obj);
+        keys.forEach((key, i) => {
+          const last = i === keys.length - 1;
+          result += prefix + (last ? "└── " : "├── ") + key + "\n";
+          result += renderTree(
+            obj[key],
+            prefix + (last ? "    " : "│   "),
+            last
+          );
+        });
+        return result;
+      }
+
+      async function submit() {
+        const raw = document.getElementById("input").value.trim();
+        const errorEl = document.getElementById("error");
+        const outputEl = document.getElementById("output");
+        const btn = document.getElementById("submitBtn");
+
+        errorEl.style.display = "none";
+        outputEl.innerHTML = "";
+
+        if (!raw) {
+          errorEl.textContent = "Please enter at least one edge.";
+          errorEl.style.display = "block";
+          return;
+        }
+
+        const data = raw
+          .split(/[\n,]+/)
+          .map((s) => s.trim())
+          .filter((s) => s.length > 0);
+
+        btn.disabled = true;
+        btn.textContent = "Analysing...";
+
+        try {
+          const res = await fetch("/bfhl", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ data }),
+          });
+
+          if (!res.ok) throw new Error("Server returned " + res.status);
+          const json = await res.json();
+          renderOutput(json);
+        } catch (e) {
+          errorEl.textContent = "API call failed: " + e.message;
+          errorEl.style.display = "block";
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Analyse";
+        }
+      }
+
+      function renderOutput(json) {
+        const out = document.getElementById("output");
+
+        const metaCard = `
+        <div class="card">
+          <p class="section-title">Identity</p>
+          <div class="meta-grid">
+            <div class="meta-item"><div class="key">User ID</div><div class="val">${json.user_id}</div></div>
+            <div class="meta-item"><div class="key">Email</div><div class="val">${json.email_id}</div></div>
+            <div class="meta-item"><div class="key">Roll Number</div><div class="val">${json.college_roll_number}</div></div>
+          </div>
+        </div>`;
+
+        const s = json.summary;
+        const summaryCard = `
+        <div class="card">
+          <p class="section-title">Summary</p>
+          <div class="summary-grid">
+            <div class="summary-stat"><div class="num">${s.total_trees}</div><div class="label">Trees</div></div>
+            <div class="summary-stat"><div class="num">${s.total_cycles}</div><div class="label">Cycles</div></div>
+            <div class="summary-stat"><div class="num">${s.largest_tree_root ?? "—"}</div><div class="label">Deepest Root</div></div>
+          </div>
+        </div>`;
+
+        const hierarchyCards = json.hierarchies
+          .map((h) => {
+            const cyclic = h.has_cycle === true;
+            let treeHTML = "";
+            if (!cyclic) {
+              const rootKey = Object.keys(h.tree)[0];
+              let treeStr = rootKey + "\n";
+              treeStr += renderTree(h.tree[rootKey], "", true);
+              treeHTML = `<div class="tree-view">${treeStr}</div>`;
+            } else {
+              treeHTML = `<div class="tree-view" style="color:#7f1d1d">Cycle detected — no tree structure available.</div>`;
+            }
+
+            return `
+          <div class="hierarchy-card ${cyclic ? "cyclic" : ""}">
+            <div class="hc-header">
+              <span class="hc-root">Root: ${h.root}</span>
+              <span class="badge ${cyclic ? "badge-cycle" : "badge-tree"}">${cyclic ? "Cycle" : "Tree"}</span>
+              ${!cyclic ? `<span class="badge badge-depth">Depth ${h.depth}</span>` : ""}
+            </div>
+            ${treeHTML}
+          </div>`;
+          })
+          .join("");
+
+        const invalids =
+          json.invalid_entries.length > 0
+            ? json.invalid_entries
+                .map((e) => `<span class="tag invalid">${e}</span>`)
+                .join("")
+            : `<span class="empty-tag">None</span>`;
+
+        const dups =
+          json.duplicate_edges.length > 0
+            ? json.duplicate_edges
+                .map((e) => `<span class="tag duplicate">${e}</span>`)
+                .join("")
+            : `<span class="empty-tag">None</span>`;
+
+        const extraCard = `
+        <div class="card">
+          <p class="section-title">Invalid Entries</p>
+          <div class="tag-list">${invalids}</div>
+          <div class="divider"></div>
+          <p class="section-title">Duplicate Edges</p>
+          <div class="tag-list">${dups}</div>
+        </div>`;
+
+        out.innerHTML =
+          metaCard +
+          summaryCard +
+          `<div class="card"><p class="section-title">Hierarchies</p><div class="hierarchy-list">${hierarchyCards}</div></div>` +
+          extraCard;
+      }
+    </script>
+  </body>
+</html>
