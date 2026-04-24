@@ -11,6 +11,7 @@ Roll Number: RA2311032010029
 ## Live Demo
 
 https://bfhl-api-e82u.onrender.com/
+Note: The application is hosted on Render free tier. The first request may take a few seconds due to server cold start.
 
 ---
 
