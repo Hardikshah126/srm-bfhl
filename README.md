@@ -1,10 +1,9 @@
-# BFHL API - SRM Full Stack Engineering Challenge
+# BFHL API
 
 ## Author
 
 Hardik Shah
 Email: [hs3684@srmist.edu.in](mailto:hs3684@srmist.edu.in)
-Roll Number: RA2311032010029
 
 ---
 
